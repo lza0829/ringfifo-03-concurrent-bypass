@@ -1,5 +1,9 @@
 // 多深度实例封装，方便队册廊与演阵切换
-module ring_fifo_top (
+// BYPASS/MASK_WR 仅用于同拍负例自检，默认保持正确行为。
+module ring_fifo_top #(
+    parameter BYPASS = 1,
+    parameter MASK_WR = 0
+) (
     input  wire       clk,
     input  wire       rst_n,
     input  wire [1:0] depth_sel, // 0:8  1:16  2:32
@@ -21,21 +25,21 @@ module ring_fifo_top (
     wire [5:0] lvl32;
     wire [7:0] rd8, rd16, rd32;
 
-    ring_fifo #(.DEPTH(8),  .WIDTH(8), .ALMOST_FULL(6),  .ALMOST_EMPTY(2)) u8 (
+    ring_fifo #(.DEPTH(8),  .WIDTH(8), .ALMOST_FULL(6),  .ALMOST_EMPTY(2), .BYPASS(BYPASS), .MASK_WR(MASK_WR)) u8 (
         .clk(clk), .rst_n(rst_n),
         .wr_en(wr_en && depth_sel==2'd0), .wr_data(wr_data),
         .full(full8), .almost_full(af8),
         .rd_en(rd_en && depth_sel==2'd0), .rd_data(rd8),
         .empty(empty8), .almost_empty(ae8), .level(lvl8)
     );
-    ring_fifo #(.DEPTH(16), .WIDTH(8), .ALMOST_FULL(12), .ALMOST_EMPTY(3)) u16 (
+    ring_fifo #(.DEPTH(16), .WIDTH(8), .ALMOST_FULL(12), .ALMOST_EMPTY(3), .BYPASS(BYPASS), .MASK_WR(MASK_WR)) u16 (
         .clk(clk), .rst_n(rst_n),
         .wr_en(wr_en && depth_sel==2'd1), .wr_data(wr_data),
         .full(full16), .almost_full(af16),
         .rd_en(rd_en && depth_sel==2'd1), .rd_data(rd16),
         .empty(empty16), .almost_empty(ae16), .level(lvl16)
     );
-    ring_fifo #(.DEPTH(32), .WIDTH(8), .ALMOST_FULL(24), .ALMOST_EMPTY(4)) u32 (
+    ring_fifo #(.DEPTH(32), .WIDTH(8), .ALMOST_FULL(24), .ALMOST_EMPTY(4), .BYPASS(BYPASS), .MASK_WR(MASK_WR)) u32 (
         .clk(clk), .rst_n(rst_n),
         .wr_en(wr_en && depth_sel==2'd2), .wr_data(wr_data),
         .full(full32), .almost_full(af32),

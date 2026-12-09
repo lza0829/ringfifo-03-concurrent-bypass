@@ -7,7 +7,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 ENV 环队目录=/workspace
+ENV 环队导出目录=/workspace/exports
 ENV 仿真耗时上限毫秒=15000
 ENV 综合耗时上限毫秒=30000
+RUN mkdir -p /workspace/exports
 EXPOSE 13020
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "13020"]

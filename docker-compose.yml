@@ -7,8 +7,10 @@ services:
       - ./rtl:/workspace/rtl:ro
       - ./tb:/workspace/tb:ro
       - ./synth:/workspace/synth:ro
+      - ./exports:/workspace/exports
     environment:
       环队目录: /workspace
+      环队导出目录: /workspace/exports
       仿真耗时上限毫秒: "15000"
       综合耗时上限毫秒: "30000"
   frontend:

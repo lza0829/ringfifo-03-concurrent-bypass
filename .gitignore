@@ -9,3 +9,6 @@ data-smoke/
 data-live/
 *.log
 .DS_Store
+
+# 前端构建产物与导出柜产物（每次导出时间戳不同，样例保留可另存）
+dist/
